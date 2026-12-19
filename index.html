@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#e6f1fc">
+<meta name="theme-color" content="#1c1058">
 <title>Januar-Schätzglas</title>
 <style>
 :root{
@@ -39,7 +39,7 @@ h2{font-size:17px;font-weight:600}
 .linkbtn{display:block;background:none;border:0;padding:10px 0;color:var(--accent);font:inherit;font-size:15px;text-decoration:underline;
   text-underline-offset:3px;cursor:pointer}
 
-#reveal{background:var(--sun);border-color:var(--sun);color:var(--txt);min-height:58px;font-size:18px}
+#reveal{background:var(--sun);border-color:var(--sun);color:#1c1058;min-height:62px;font-size:18px}
 #reveal:hover{background:#f7bd1f}
 
 /* Antwort */
@@ -68,6 +68,53 @@ h2{font-size:17px;font-weight:600}
 .days{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:20px}
 .days span{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;background:#edf3fa;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
 .days span.on{background:var(--c);color:#fff;font-weight:600}
+
+/* Spielansichten: leuchtende Farben und Animationen */
+body.v-home,body.v-day{
+  --bg:#1c1058;--surface:#2b1c7a;--line:#4936a8;--txt:#fff;--muted:#c6bcf5;--accent:#6a3df0;--sun:#ffd42e;
+  color-scheme:dark;overflow-x:hidden}
+.v-home #app,.v-day #app{position:relative;z-index:1}
+.v-home::before,.v-day::before{content:"";position:fixed;inset:-240px 0 0;pointer-events:none;opacity:.45;
+  background-image:radial-gradient(circle 2px at 30px 40px,#fff,transparent),radial-gradient(circle 1.5px at 150px 110px,#ffd42e,transparent),
+    radial-gradient(circle 2.5px at 230px 190px,#fff,transparent),radial-gradient(circle 1.5px at 310px 60px,#7ff0e2,transparent);
+  background-size:340px 240px;animation:snow 18s linear infinite}
+@keyframes snow{to{transform:translateY(240px)}}
+.v-home .banner,.v-day .banner{animation:rise .5s cubic-bezier(.2,.9,.3,1.2) both}
+.v-home .card,.v-day .card{animation:rise .5s .1s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.banner.win{color:#1c1058;text-align:center;padding:26px 20px}
+.burst{display:block;font-size:72px;line-height:1.1;animation:burst .8s .1s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes burst{from{transform:scale(0) rotate(-40deg)}}
+.jar{display:inline-block;transform-origin:50% 90%;animation:wobble 3.5s ease-in-out infinite}
+@keyframes wobble{0%,70%,100%{transform:none}76%{transform:rotate(-12deg)}82%{transform:rotate(10deg)}88%{transform:rotate(-6deg)}94%{transform:rotate(3deg)}}
+.v-day #reveal{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.03);box-shadow:0 0 0 8px rgba(255,212,46,.22)}}
+.v-day .answer{background:var(--sun);border-color:var(--sun);color:#1c1058;text-align:center}
+.v-day .answer .unit{color:#1c1058;font-weight:600}
+.v-day .answer .fact{border-color:rgba(28,16,88,.25);animation:rise .4s both}
+.num.landed{animation:land .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes land{40%{transform:scale(1.16)}}
+.v-day .team{background:var(--c);border-color:var(--c);color:#1c1058;font-size:18px;min-height:64px;animation:rise .45s calc(var(--i)*90ms) cubic-bezier(.2,.9,.3,1.2) both;transition:transform .12s}
+.v-day .team:active{transform:scale(.96)}
+.v-home .linkbtn,.v-day .linkbtn{color:var(--sun)}
+.team .av,.srow .av{background:#fff}
+.srow .av{width:46px;height:46px;font-size:26px;box-shadow:0 0 0 3px var(--c)}
+.srow.lead .av{animation:hop 1.8s ease-in-out infinite}
+@keyframes hop{0%,50%,100%{transform:none}25%{transform:translateY(-6px) rotate(-6deg)}}
+.srow .nm{font-weight:600}
+.srow .pts{font-size:30px}
+.bar{height:12px;border-radius:99px;background:rgba(125,110,220,.25);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--c);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.days span{animation:cell .35s calc(var(--i)*18ms) cubic-bezier(.3,1.6,.5,1) both}
+.board.quiet,.board.quiet .days span{animation:none}
+.days span.on{color:#1c1058;font-weight:700}
+.board .days span.new{animation:newcell .9s .3s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes cell{from{transform:scale(0)}}
+@keyframes newcell{0%{transform:scale(0) rotate(-180deg)}60%{transform:scale(1.5)}}
+.v-home .days span:not(.on),.v-day .days span:not(.on){background:#3a2a93}
+.v-admin .srow .pts{color:var(--txt)}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 
 /* Meldung */
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);visibility:hidden;opacity:0;
@@ -1387,9 +1434,9 @@ const ADMIN_PIN = '2701';
 const SYNC_URL = 'https://schaetzglas-default-rtdb.europe-west1.firebasedatabase.app';
 
 const TEAMS = [
-  { id: 'kf', name: 'Kai & Filip', emoji: '🦊', color: '#c94f16' },
-  { id: 'ml', name: 'Mama & Lara', emoji: '🦋', color: '#8046c9' },
-  { id: 'pa', name: 'Papa',        emoji: '🐻', color: '#0b7f74' },
+  { id: 'kf', name: 'Kai & Filip', emoji: '🦊', color: '#ff8a3c' },
+  { id: 'ml', name: 'Mama & Lara', emoji: '🦋', color: '#e07bff' },
+  { id: 'pa', name: 'Papa',        emoji: '🐻', color: '#2fdcc6' },
 ];
 
 const TOTAL = 31;
@@ -1562,22 +1609,89 @@ function toast(msg) {
 }
 const pointsText = n => `${n} ${n === 1 ? 'Punkt' : 'Punkten'}`;
 
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function vibrate(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
+
+function confetti(amount, colors) {
+  if (calm) return;
+  document.getElementById('confetti')?.remove();
+  const cv = document.createElement('canvas');
+  cv.id = 'confetti'; document.body.appendChild(cv);
+  const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.scale(dpr, dpr);
+  const parts = Array.from({ length: amount }, () => ({
+    x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .38,
+    vx: (Math.random() - .5) * 14, vy: -Math.random() * 15 - 5,
+    w: 6 + Math.random() * 7, h: 8 + Math.random() * 10, r: Math.random() * 6, vr: (Math.random() - .5) * .35,
+    c: colors[Math.floor(Math.random() * colors.length)],
+  }));
+  const t0 = performance.now();
+  requestAnimationFrame(function frame(now) {
+    if (!cv.isConnected) return;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    let alive = 0;
+    parts.forEach(p => {
+      p.vy += .38; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      if (p.y < innerHeight + 40) alive++;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2)) + 2);
+      ctx.restore();
+    });
+    if (alive && now - t0 < 6000) requestAnimationFrame(frame); else cv.remove();
+  });
+}
+// Zählt von from bis to hoch und schreibt jeden Zwischenstand über show()
+function count(from, to, dur, show) {
+  return new Promise(res => {
+    if (calm || from === to) { show(to); return res(); }
+    const t0 = performance.now();
+    requestAnimationFrame(function f(now) {
+      const p = Math.min(1, Math.max(0, (now - t0) / dur));
+      show(p >= 1 ? to : from + (to - from) * (1 - Math.pow(1 - p, 4)));
+      if (p < 1) requestAnimationFrame(f); else res();
+    });
+  });
+}
+
 function scoreboardHTML(sc, highlight) {
-  return [...TEAMS].sort((a, b) => sc[b.id] - sc[a.id]).map(t => `
-    <div class="srow ${t.id === highlight ? 'hl' : ''}" style="--c:${t.color}">
-      <span class="av">${t.emoji}</span><span class="nm">${esc(t.name)}</span><span class="pts">${sc[t.id]}</span>
-    </div>`).join('');
+  const top = Math.max(...Object.values(sc));
+  return [...TEAMS].sort((a, b) => sc[b.id] - sc[a.id]).map(t => {
+    const lead = top > 0 && sc[t.id] === top;
+    return `
+    <div class="srow ${t.id === highlight ? 'hl' : ''} ${lead ? 'lead' : ''}" data-id="${t.id}" style="--c:${t.color}">
+      <span class="av">${t.emoji}</span>
+      <div class="nm">${esc(t.name)}${lead ? ' 👑' : ''}<div class="bar"><i></i></div></div>
+      <span class="pts">${sc[t.id]}</span>
+    </div>`;
+  }).join('');
 }
 function daysHTML(results) {
   let h = '';
   for (let i = 1; i <= TOTAL; i++) {
     const t = teamById(results['z' + i]);
-    h += t ? `<span class="on" style="--c:${t.color}" title="Zettel ${i}: ${esc(t.name)}">${i}</span>` : `<span>${i}</span>`;
+    h += t ? `<span class="on" data-z="z${i}" style="--i:${i};--c:${t.color}" title="Zettel ${i}: ${esc(t.name)}">${i}</span>` : `<span style="--i:${i}">${i}</span>`;
   }
   return `<div class="days">${h}</div>`;
 }
+const stateOf = results => Object.keys(results).sort().map(k => k + results[k]).join();
 const boardHTML = (results, highlight) =>
-  `<section class="card board" data-hl="${highlight || ''}">${scoreboardHTML(scoresOf(results), highlight)}${daysHTML(results)}</section>`;
+  `<section class="card board" data-hl="${highlight || ''}" data-state="${esc(stateOf(results))}">${scoreboardHTML(scoresOf(results), highlight)}${daysHTML(results)}</section>`;
+// Balken und Punkte laufen vom alten zum neuen Stand, neue Zettel springen ins Bild
+let shown = {};
+function playBoard(results, prev = {}) {
+  const board = document.querySelector('.board');
+  const from = scoresOf(prev), to = scoresOf(results);
+  const max = Math.max(1, ...Object.values(to));
+  board.querySelectorAll('.srow').forEach(row => {
+    const id = row.dataset.id, bar = row.querySelector('.bar i'), pts = row.querySelector('.pts');
+    bar.style.width = Math.min(100, from[id] / max * 100) + '%';
+    void bar.offsetWidth;
+    bar.style.width = to[id] / max * 100 + '%';
+    count(from[id], to[id], 1000, v => { pts.textContent = Math.round(v); });
+  });
+  if (Object.keys(prev).length) board.querySelectorAll('[data-z]').forEach(c => { if (!prev[c.dataset.z]) c.classList.add('new'); });
+  shown = { ...results };
+}
 const statusLine = results => {
   const done = doneCount(results);
   return done >= TOTAL ? `🏆 ${esc(finalLine(results))}` : `${done} von ${TOTAL} Zetteln gespielt`;
@@ -1588,7 +1702,11 @@ async function refreshBoard() {
   const results = await loadResults();
   const board = document.querySelector('.board');
   if (!board) return;
-  board.outerHTML = boardHTML(results, board.dataset.hl || null);
+  if (board.dataset.state !== stateOf(results)) {
+    board.outerHTML = boardHTML(results, board.dataset.hl || null);
+    document.querySelector('.board').classList.add('quiet');
+    playBoard(results, shown);
+  }
   const st = document.getElementById('status');
   if (st) st.innerHTML = statusLine(results);
 }
@@ -1608,9 +1726,10 @@ async function renderHome() {
   const results = await loadResults();
   $app.innerHTML = `
     <div class="stack">
-      <div class="banner"><h1>🫙 Januar-Schätzglas</h1><p id="status">${statusLine(results)}</p></div>
+      <div class="banner"><h1><span class="jar">🫙</span> Januar-Schätzglas</h1><p id="status">${statusLine(results)}</p></div>
       ${boardHTML(results, null)}
     </div>`;
+  playBoard(results);
 }
 
 /* ---------- Ansicht: Zettel ---------- */
@@ -1627,20 +1746,29 @@ async function renderDay(d, revealed = false) {
       <div id="stage" class="stack"><button class="btn primary" id="reveal">Antwort anzeigen</button></div>
     </div>`;
 
-  const reveal = () => {
-    const txt = ans ? fmt(ans.v, ans.dec, d.j) : (d.a || '?');
+  const reveal = async animate => {
+    const final = ans ? fmt(ans.v, ans.dec, d.j) : (d.a || '?');
     const stage = document.getElementById('stage');
     stage.innerHTML = `
       <section class="card answer">
-        <div class="num ${txt.length > 9 ? 'long' : ''}">${esc(txt)}</div>
+        <div class="num ${final.length > 9 ? 'long' : ''}">${animate && ans ? '0' : esc(final)}</div>
         ${d.e ? `<div class="unit">${esc(d.e)}</div>` : ''}
-        ${d.s ? `<p class="fact">${esc(d.s)}</p>` : ''}
-      </section>
-      <section id="choose"></section>`;
+      </section>`;
+    const card = stage.querySelector('.answer'), num = stage.querySelector('.num');
+    if (animate) {
+      vibrate([30, 60, 30, 60, 30]);
+      if (ans) await count(0, ans.v, 2200, v => { num.textContent = fmt(v, ans.dec, d.j); });
+      if (!num.isConnected) return;
+      num.classList.add('landed');
+      vibrate(120);
+      confetti(120, ['#ffd42e', '#ffffff', ...TEAMS.map(t => t.color)]);
+    }
+    if (d.s) card.insertAdjacentHTML('beforeend', `<p class="fact">${esc(d.s)}</p>`);
+    stage.insertAdjacentHTML('beforeend', '<section id="choose"></section>');
     renderChoose(document.getElementById('choose'), d, key, results);
   };
-  document.getElementById('reveal').addEventListener('click', reveal);
-  if (revealed) reveal();
+  document.getElementById('reveal').addEventListener('click', () => reveal(true), { once: true });
+  if (revealed) reveal(false);
 }
 
 function renderChoose(ch, d, key, results, forceButtons = false) {
@@ -1656,29 +1784,35 @@ function renderChoose(ch, d, key, results, forceButtons = false) {
   ch.innerHTML = `
     <h2>Wer war am nächsten dran?</h2>
     <div class="teams">
-      ${TEAMS.map(t => `<button class="team" data-id="${t.id}" style="--c:${t.color}"><span class="av">${t.emoji}</span>${esc(t.name)}</button>`).join('')}
+      ${TEAMS.map((t, i) => `<button class="team" data-id="${t.id}" style="--c:${t.color};--i:${i}"><span class="av">${t.emoji}</span>${esc(t.name)}</button>`).join('')}
     </div>`;
   ch.querySelectorAll('.team').forEach(b => b.addEventListener('click', async () => {
     ch.querySelectorAll('.team').forEach(x => { x.disabled = true; });
     await setResult(key, b.dataset.id);
     const fresh = await loadResults();
     if (!fresh[key]) fresh[key] = b.dataset.id; // falls Sync verzögert
-    renderResult(d, key, b.dataset.id, fresh);
+    renderResult(d, key, b.dataset.id, fresh, results);
   }));
 }
 
 /* ---------- Ansicht: Ergebnis ---------- */
-function renderResult(d, key, teamId, results) {
+function renderResult(d, key, teamId, results, before) {
+  const team = teamById(teamId);
   window.scrollTo({ top: 0 });
   const done = doneCount(results);
   $app.innerHTML = `
     <div class="stack">
       <div class="meta"><span>Zettel ${esc(d.i)}</span><span>${done} von ${TOTAL} gespielt</span></div>
-      <div class="banner" style="background:${teamById(teamId).color}"><h1>🎉 Punkt für ${esc(teamById(teamId).name)}</h1>
-        ${done >= TOTAL ? `<p>🏆 ${esc(finalLine(results))}</p>` : ''}</div>
+      <div class="banner win" style="background:${team.color}"><span class="burst">${done >= TOTAL ? '🏆' : team.emoji}</span><h1>Punkt für ${esc(team.name)}</h1>
+        ${done >= TOTAL ? `<p>${esc(finalLine(results))}</p>` : ''}</div>
       ${boardHTML(results, teamId)}
       <button class="linkbtn" id="undo">Punkt ändern</button>
     </div>`;
+  const prev = { ...before };
+  delete prev[key];
+  playBoard(results, prev);
+  confetti(done >= TOTAL ? 320 : 180, [team.color, '#ffd42e', '#ffffff']);
+  vibrate([60, 40, 120]);
   document.getElementById('undo').onclick = async () => {
     await setResult(key, null);
     renderDay(d, true);
@@ -1785,6 +1919,8 @@ async function renderAdmin() {
       ${boardHTML(results, null)}
       <button class="btn danger" id="reset">Punktestand zurücksetzen</button>
     </div>`;
+
+  playBoard(results, results);
 
   const baseIn = document.getElementById('base');
   const baseInfo = () => {
