@@ -4,182 +4,99 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b1433">
-<title>Das Januar-Schätzglas</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f4f5f6">
+<title>Januar-Schätzglas</title>
 <style>
 :root{
-  --bg1:#0b1433;--bg2:#1b2a6b;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.15);
-  --txt:#f4f6ff;--muted:#aab4dd;--gold:#ffd166;--orange:#ff9f43;--radius:22px;
+  --bg:#f4f5f6;--surface:#fff;--line:#d9dce0;--txt:#16191d;--muted:#5b636d;--accent:#1d4e89;--danger:#a32020;--radius:6px;
+  color-scheme:light;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{
-  font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--txt);
-  background:radial-gradient(130% 70% at 50% 0%,#2b3d92 0%,#16205a 45%,var(--bg1) 100%) fixed,var(--bg1);
-  min-height:100vh;min-height:100dvh;overflow-x:hidden;
-}
-body::before,body::after{
-  content:"";position:fixed;left:0;right:0;top:-240px;height:calc(100% + 480px);pointer-events:none;z-index:0;
-  background-image:
-    radial-gradient(2px 2px at 20px 30px,rgba(255,255,255,.8),transparent),
-    radial-gradient(1.5px 1.5px at 130px 90px,rgba(255,255,255,.6),transparent),
-    radial-gradient(2.5px 2.5px at 210px 160px,rgba(255,255,255,.7),transparent),
-    radial-gradient(1.5px 1.5px at 300px 40px,rgba(255,255,255,.5),transparent);
-  background-size:340px 240px;animation:snow 22s linear infinite;opacity:.55;
-}
-body::after{background-size:260px 200px;animation-duration:14s;opacity:.35;transform:translateX(60px)}
-@keyframes snow{from{transform:translateY(0)}to{transform:translateY(240px)}}
-#app{position:relative;z-index:1;max-width:480px;margin:0 auto;
-  padding:calc(18px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom))}
-h1,h2,h3,.num,.btn,.chip,.pts{font-family:'Fredoka','Nunito',system-ui,sans-serif}
-h2{font-weight:600}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 12px 32px rgba(0,0,0,.28)}
-.label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:10px}
+body{font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--txt);background:var(--bg)}
+#app{max-width:480px;margin:0 auto;
+  padding:calc(28px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
+h1,h2,p{margin:0}
+h1{font-size:28px;line-height:1.25;font-weight:650;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:17px;font-weight:600}
+.stack>*+*{margin-top:20px}
 .muted{color:var(--muted)}
-.stack>*+*{margin-top:16px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:18px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(255,209,102,.15);
-  color:var(--gold);font-weight:600;font-size:14px;border:1px solid rgba(255,209,102,.3)}
-.chip.ghost{background:transparent;color:var(--muted);border-color:var(--line)}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* Buttons */
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:0 18px;border:0;
-  border-radius:18px;font-size:19px;font-weight:600;cursor:pointer;text-decoration:none;color:#22163a;
-  transition:transform .12s ease,opacity .3s ease;user-select:none;-webkit-user-select:none}
-.btn:active{transform:scale(.97)}
-.btn.primary{background:linear-gradient(135deg,#ffd166 0%,#ff9f43 100%);box-shadow:0 10px 28px rgba(255,159,67,.38)}
-.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);font-size:16px;min-height:50px}
-.btn.big{min-height:68px;font-size:22px}
-.btn.small{min-height:42px;font-size:15px;border-radius:12px;background:rgba(255,255,255,.12);color:var(--txt)}
-.btn.danger{background:rgba(255,90,90,.15);color:#ffb3b3;border:1px solid rgba(255,90,90,.35)}
-.linkbtn{background:none;border:0;color:var(--muted);font:600 15px 'Nunito',sans-serif;text-decoration:underline;cursor:pointer;padding:8px;display:block;margin:0 auto}
-.pulse{animation:pulse 2.2s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 10px 28px rgba(255,159,67,.35)}50%{box-shadow:0 10px 44px rgba(255,159,67,.7)}}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:0 18px;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--surface);color:var(--txt);font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#9aa1aa}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#173f70}
+.btn.small{min-height:44px;font-size:15px}
+.btn.danger{color:var(--danger)}
+.linkbtn{display:block;background:none;border:0;padding:10px 0;color:var(--accent);font:inherit;font-size:15px;text-decoration:underline;
+  text-underline-offset:3px;cursor:pointer}
 
-/* Question */
-.q h1{font-size:clamp(23px,6.4vw,29px);line-height:1.25;margin:0;font-weight:600}
-.hint{text-align:center;color:var(--muted);font-size:16px;line-height:1.45;margin:18px 6px}
-.fade-out{opacity:0;transform:translateY(-6px);transition:all .35s ease;pointer-events:none}
-.appear{animation:appear .55s cubic-bezier(.2,.8,.2,1) both}
-@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+/* Antwort */
+.num{font-size:clamp(44px,15vw,68px);font-weight:650;line-height:1.1;letter-spacing:-.025em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.num.long{font-size:clamp(30px,9vw,44px)}
+.unit{font-size:18px;color:var(--muted)}
+.fact{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
 
-/* Answer */
-.answer{text-align:center;padding:26px 18px 24px;position:relative;overflow:hidden;
-  background:linear-gradient(160deg,rgba(255,209,102,.18),rgba(255,159,67,.08));border-color:rgba(255,209,102,.35)}
-.num{font-size:clamp(50px,17vw,86px);font-weight:700;line-height:1.05;letter-spacing:-.01em;color:#fff;
-  text-shadow:0 4px 30px rgba(255,209,102,.55);font-variant-numeric:tabular-nums;word-break:break-all}
-.num.mid{font-size:clamp(40px,12.5vw,64px)}
-.num.long{font-size:clamp(32px,9.5vw,50px)}
-.unit{font-size:20px;color:var(--gold);font-weight:700;margin-top:6px;min-height:1em}
-.drum{display:inline-block;animation:drum .12s linear infinite}
-@keyframes drum{0%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}100%{transform:rotate(-8deg)}}
-.pop{animation:popnum .6s cubic-bezier(.3,1.6,.5,1)}
-@keyframes popnum{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
-.spruch{font-size:17px;line-height:1.5}
-.spruch .label{color:#9be7ff}
+/* Teams und Punktestand */
+.teams{display:grid;gap:10px;margin-top:12px}
+.team{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 16px;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);color:var(--txt);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.team:hover{border-color:var(--c)}
+.team:disabled{opacity:.5;cursor:default}
+.sw{width:12px;height:12px;border-radius:2px;background:var(--c);flex:none}
+.board{padding:6px 20px 20px}
+.srow{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.srow .nm{flex:1;min-width:0}
+.srow .pts{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
+.srow.hl .nm{font-weight:650}
+.days{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:20px}
+.days span{aspect-ratio:1;display:grid;place-items:center;border-radius:3px;background:#eceef0;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.days span.on{background:var(--c);color:#fff;font-weight:600}
 
-/* Teams */
-.choose h2{text-align:center;font-size:23px;margin:6px 0 14px}
-.teams{display:grid;gap:12px}
-.team{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:18px;cursor:pointer;
-  border:2px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 16%,rgba(255,255,255,.04));
-  color:var(--txt);font:600 20px 'Fredoka',sans-serif;text-align:left;transition:transform .12s}
-.team:active{transform:scale(.97)}
-.team .av{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:28px;background:var(--c);flex:none;
-  box-shadow:0 6px 18px color-mix(in srgb,var(--c) 50%,transparent)}
-.team .arr{margin-left:auto;opacity:.5;font-size:22px}
-.note{text-align:center;font-size:16px;line-height:1.45;padding:16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px dashed var(--line)}
-
-/* Result */
-.result{text-align:center}
-.burst{font-size:88px;line-height:1;margin:10px 0 4px;animation:burst .9s cubic-bezier(.3,1.7,.5,1) both}
-@keyframes burst{0%{transform:scale(0) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
-.result h1{font-size:clamp(28px,8vw,36px);margin:6px 0 6px;line-height:1.15}
-.result .sub{color:var(--muted);font-size:16px;line-height:1.45;margin:0 8px 20px}
-.board{padding:18px}
-.srow{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:16px;position:relative;transition:background .4s}
-.srow+.srow{margin-top:4px}
-.srow.hl{background:color-mix(in srgb,var(--c) 18%,transparent)}
-.srow .av{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:25px;background:var(--c);flex:none}
-.srow .mid{flex:1;min-width:0;text-align:left}
-.srow .nm{font-weight:800;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:7px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--c);transition:width 1.4s cubic-bezier(.2,.8,.2,1);
-  box-shadow:0 0 14px var(--c)}
-.pts{font-size:30px;font-weight:700;min-width:44px;text-align:right}
-.plus{position:absolute;right:6px;top:-12px;font:700 15px 'Fredoka',sans-serif;color:#22163a;background:var(--gold);
-  padding:2px 9px;border-radius:99px;animation:plus 1.2s .6s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes plus{0%{transform:scale(0)}100%{transform:scale(1)}}
-.crown{display:inline-block;margin-left:4px;animation:crown 2.4s ease-in-out infinite}
-@keyframes crown{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-2px)}}
-.dots{display:grid;grid-template-columns:repeat(16,1fr);gap:6px;margin:18px auto 8px;max-width:340px}
-.dots span{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.12)}
-.dots span.on{background:var(--c);box-shadow:0 0 8px var(--c)}
-.small-print{font-size:14px;color:var(--muted)}
-.final{background:linear-gradient(160deg,rgba(255,209,102,.25),rgba(255,159,67,.1));border-color:rgba(255,209,102,.5)}
-
-/* Home */
-.hero{text-align:center;padding:18px 0 8px}
-.jar{font-size:84px;line-height:1;filter:drop-shadow(0 10px 24px rgba(255,209,102,.35));animation:float 4s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.hero h1{font-size:clamp(30px,9vw,40px);margin:14px 0 8px;line-height:1.1}
-.hero p{color:var(--muted);font-size:17px;line-height:1.45;margin:0 10px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
-.steps div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center;font-size:13px;color:var(--muted);font-weight:700}
-.steps b{display:block;font-size:26px;margin-bottom:4px}
-
-/* Toast */
-#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(120px);
-  background:#fff;color:#1b1b2f;padding:12px 18px;border-radius:14px;font-weight:700;font-size:15px;z-index:50;
-  box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:90vw;text-align:center}
-#toast.show{transform:translateX(-50%) translateY(0)}
-#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
-.shake{animation:shake .4s}
-@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* Meldung */
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);visibility:hidden;opacity:0;
+  background:var(--txt);color:#fff;padding:12px 16px;border-radius:var(--radius);font-size:15px;z-index:50;width:max-content;max-width:90vw;transition:opacity .15s}
+#toast.show{visibility:visible;opacity:1}
 
 /* Admin */
 body.v-admin #app{max-width:760px}
-.admin h1{font-size:28px;margin:0 0 4px}
-.field{display:block;font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.04em}
-.field input,.field textarea,.pin{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
-  background:rgba(0,0,0,.25);color:var(--txt);font:600 16px 'Nunito',sans-serif;resize:vertical}
-.field input:focus,.field textarea:focus,.pin:focus{outline:2px solid var(--gold);outline-offset:1px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.chk{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted);font-weight:700;margin:4px 0}
-.chk input{width:20px;height:20px;accent-color:var(--gold)}
-.toolbar{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.item{padding:0;overflow:hidden}
-.item summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+.field{display:block;font-size:14px;font-weight:600}
+.field input,.field textarea,.pin{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:var(--radius);border:1px solid #b9bec5;
+  background:#fff;color:var(--txt);font-family:inherit;font-size:16px;font-weight:400;line-height:1.4;resize:vertical}
+.row2,.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.items{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.item+.item{border-top:1px solid var(--line)}
+.item summary{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;list-style:none}
 .item summary::-webkit-details-marker{display:none}
-.item .n{width:34px;height:34px;border-radius:10px;background:rgba(255,209,102,.18);color:var(--gold);display:grid;place-items:center;
-  font:700 16px 'Fredoka',sans-serif;flex:none}
-.item .sum{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
-.item .body{padding:0 16px 16px;display:grid;gap:12px}
-.item[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
-.warn{color:#ffcf8a;font-size:13px;font-weight:700}
-.info{font-size:14px;line-height:1.5;color:var(--muted)}
-.info code{background:rgba(0,0,0,.3);padding:1px 6px;border-radius:6px;color:var(--txt);word-break:break-all}
+.item .n{width:24px;flex:none;color:var(--muted);font-variant-numeric:tabular-nums}
+.item .sum{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item[open] .sum{white-space:normal;font-weight:600}
+.item .st,.warn{color:var(--danger);font-size:14px}
+.warn:empty{display:none}
+.item .body{padding:4px 16px 18px;display:grid;gap:14px}
+.info{font-size:14px;color:var(--muted)}
+.info code{color:var(--txt);word-break:break-all}
 
 /* Druckansicht */
 body.v-print{background:#fff;color:#111}
-body.v-print::before,body.v-print::after{display:none}
 body.v-print #app{max-width:none;padding:0}
-.print-bar{position:sticky;top:0;z-index:5;background:#0b1433;color:#fff;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.print-bar .btn{width:auto;min-height:44px;font-size:16px}
-.print-bar p{margin:0;font-size:14px;color:#cdd3f5;flex:1 1 220px}
+.print-bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.print-bar .btn{width:auto;min-height:44px}
+.print-bar p{font-size:14px;color:var(--muted);flex:1 1 260px}
 .sheet{display:grid;grid-template-columns:repeat(3,64mm);grid-auto-rows:68mm;width:192mm;margin:8mm auto;break-after:page;page-break-after:always}
 .sheet:last-child{break-after:auto;page-break-after:auto}
-.zettel{border:1px dashed #9aa;margin:-.5px;padding:4mm 4mm 3mm;display:flex;flex-direction:column;align-items:center;text-align:center;
-  overflow:hidden;color:#1b2a6b;background:#fff}
-.zettel .nr{font:600 7.5pt 'Fredoka',sans-serif;color:#d28a00;letter-spacing:.14em;text-transform:uppercase}
-.zettel .fq{font:700 9.5pt/1.28 'Nunito',sans-serif;flex:1;display:flex;align-items:center;justify-content:center;margin:1.5mm 0}
-.zettel .qr{width:29mm;height:29mm;flex:none}
+.zettel{border:1px dashed #aaa;margin:-.5px;padding:4mm;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;color:#111;background:#fff}
+.zettel .nr{font-size:8pt;color:#555}
+.zettel .fq{font-size:9.5pt;font-weight:600;line-height:1.3;flex:1;display:flex;align-items:center;justify-content:center;margin:1.5mm 0}
+.zettel .qr{width:30mm;height:30mm;flex:none}
 .zettel .qr svg{width:100%;height:100%;display:block}
-.zettel .ft{font:700 6.8pt 'Nunito',sans-serif;color:#777;margin-top:1.6mm}
 .zettel.bad{background:#fff3f3}
 @page{size:A4;margin:0}
 @media print{
@@ -191,8 +108,7 @@ body.v-print #app{max-width:none;padding:0}
 </head>
 <body>
 <div id="app"></div>
-<canvas id="confetti"></canvas>
-<div id="toast"></div>
+<div id="toast" role="status"></div>
 <noscript><p style="padding:20px">Bitte JavaScript aktivieren.</p></noscript>
 
 <script>
@@ -1460,9 +1376,9 @@ const ADMIN_PIN = '2701';
 const SYNC_URL = 'https://schaetzglas-default-rtdb.europe-west1.firebasedatabase.app';
 
 const TEAMS = [
-  { id: 'kf', name: 'Kai & Filip', emoji: '🦊', color: '#ff8a5b' },
-  { id: 'ml', name: 'Mama & Lara', emoji: '🦋', color: '#c77dff' },
-  { id: 'pa', name: 'Papa',        emoji: '🐻', color: '#4cc9f0' },
+  { id: 'kf', name: 'Kai & Filip', color: '#b0481e' },
+  { id: 'ml', name: 'Mama & Lara', color: '#6d4a9e' },
+  { id: 'pa', name: 'Papa',        color: '#1f7467' },
 ];
 
 const TOTAL = 31;
@@ -1470,67 +1386,67 @@ const TOTAL = 31;
 // Beispielfragen – im Admin-Bereich frei änderbar
 const DEFAULT_ITEMS = [
   { f: 'Wie viele Stufen hat der Eiffelturm vom Boden bis zur Spitze?', a: '1665', e: 'Stufen', j: false,
-    s: 'Für Besucher sind nur 674 davon begehbar. Der Rest ist für Leute, die freiwillig Treppen steigen – also für niemanden hier.' },
+    s: 'Besucher können 674 Stufen bis zur zweiten Etage zu Fuß gehen.' },
   { f: 'Wie hoch ist die Zugspitze?', a: '2962', e: 'Meter', j: false,
-    s: 'Deutschlands höchster Punkt. Der zweithöchste ist die Laune vom Gewinner dieser Runde.' },
+    s: 'Die Zugspitze ist der höchste Berg Deutschlands.' },
   { f: 'Wie viele Knochen hat ein erwachsener Mensch?', a: '206', e: 'Knochen', j: false,
-    s: 'Babys haben rund 300 – viele wachsen später zusammen. Genau wie diese Familie beim Schätzen.' },
+    s: 'Neugeborene haben rund 300. Viele wachsen später zusammen.' },
   { f: 'Wie viele Tasten hat ein normales Klavier?', a: '88', e: 'Tasten', j: false,
-    s: '52 weiße, 36 schwarze – und trotzdem klingt „Alle meine Entchen“ bei uns immer gleich.' },
+    s: '52 weiße und 36 schwarze Tasten.' },
   { f: 'Wie weit ist der Mond im Durchschnitt von der Erde entfernt?', a: '384400', e: 'Kilometer', j: false,
-    s: 'Mit dem Auto bei 100 km/h wärt ihr rund 160 Tage unterwegs. Ohne Pinkelpausen.' },
+    s: 'Die Entfernung schwankt zwischen rund 356.000 und 407.000 Kilometern.' },
   { f: 'Wie lang ist der Rhein?', a: '1233', e: 'Kilometer', j: false,
-    s: 'Jahrzehntelang stand in Büchern 1.320 km – ein Zahlendreher. Schätzen können also selbst Experten nicht.' },
+    s: 'In vielen Nachschlagewerken standen lange 1.320 Kilometer, vermutlich durch einen Zahlendreher.' },
   { f: 'Wie viele Minuten hat eine Woche?', a: '10080', e: 'Minuten', j: false,
-    s: 'Davon gehen gefühlt 10.000 für die Frage „Was essen wir heute?“ drauf.' },
+    s: '7 Tage × 24 Stunden × 60 Minuten.' },
   { f: 'Wie viele Sekunden hat ein Tag?', a: '86400', e: 'Sekunden', j: false,
-    s: 'Und trotzdem reicht keine einzige davon, um morgens pünktlich loszukommen.' },
+    s: '24 Stunden × 60 Minuten × 60 Sekunden.' },
   { f: 'Wie hoch ist der Berliner Fernsehturm?', a: '368', e: 'Meter', j: false,
-    s: 'Das höchste Bauwerk Deutschlands – und trotzdem kleiner als Papas Schätzung. Wetten?' },
+    s: 'Er ist das höchste Bauwerk Deutschlands.' },
   { f: 'In welchem Jahr fiel die Berliner Mauer?', a: '1989', e: '', j: true,
-    s: 'Am 9. November 1989. Wer mehr als 5 Jahre daneben lag: Geschichtsbuch unters Kopfkissen!' },
+    s: 'Die Mauer fiel am 9. November 1989.' },
   { f: 'Wie viele Felder hat ein Schachbrett?', a: '64', e: 'Felder', j: false,
-    s: 'Klingt wenig – aber es gibt mehr mögliche Schachpartien als Atome im Universum. Ungefähr so viele wie Ausreden fürs Abwaschen.' },
+    s: '8 Reihen mit je 8 Feldern.' },
   { f: 'Wie viele Beine hat ein Hummer?', a: '10', e: 'Beine', j: false,
-    s: 'Zehn – inklusive der beiden mit Scheren. Wer „acht“ gesagt hat, hat an eine Spinne gedacht. 🕷️' },
+    s: 'Das Scherenpaar ist mitgezählt.' },
   { f: 'Wie lang ist ein Marathon?', a: '42195', e: 'Meter', j: false,
-    s: 'Die krummen 195 Meter verdanken wir angeblich den britischen Royals bei Olympia 1908. Sport-Klatsch vom Feinsten.' },
+    s: 'Die Distanz geht auf die Olympischen Spiele 1908 in London zurück.' },
   { f: 'Wie weit ist es Luftlinie von Berlin nach München?', a: '504', e: 'Kilometer', j: false,
-    s: 'Mit dem Auto sind es eher 585 km – mit der ganzen Familie im Auto gefühlt 2.000.' },
+    s: 'Mit dem Auto sind es rund 585 Kilometer.' },
   { f: 'Wie viele Augen hat ein normaler Spielwürfel insgesamt?', a: '21', e: 'Augen', j: false,
-    s: 'Gegenüberliegende Seiten ergeben immer 7. Wer das nicht wusste, verliert ab heute offiziell bei „Mensch ärgere dich nicht“. 🎲' },
+    s: 'Gegenüberliegende Seiten ergeben zusammen immer 7.' },
   { f: 'Wie alt wurde Johann Wolfgang von Goethe?', a: '82', e: 'Jahre', j: false,
-    s: 'Von 1749 bis 1832. Seine letzten Worte sollen „Mehr Licht!“ gewesen sein – vermutlich wollte er die Antwort besser sehen.' },
+    s: 'Goethe lebte von 1749 bis 1832.' },
   { f: 'Wie tief ist der Marianengraben an seiner tiefsten Stelle?', a: '10994', e: 'Meter', j: false,
-    s: 'Stellt man den Mount Everest hinein, sind immer noch über 2 km Wasser darüber. 🌊' },
+    s: 'Der Mount Everest läge darin mehr als 2 Kilometer unter Wasser.' },
   { f: 'Wie viele Karten hat ein Skatblatt?', a: '32', e: 'Karten', j: false,
-    s: 'Vier Farben, je acht Karten. Und trotzdem wird bei jeder Familienrunde über die Regeln diskutiert.' },
+    s: 'Vier Farben mit je acht Karten.' },
   { f: 'Wie hoch ist der Kölner Dom?', a: '157', e: 'Meter', j: false,
-    s: 'Bauzeit: über 600 Jahre (1248 bis 1880). Und ihr beschwert euch, wenn das Essen 20 Minuten dauert.' },
+    s: 'Baubeginn war 1248, fertiggestellt wurde er 1880.' },
   { f: 'Wie hoch ist der Mount Everest?', a: '8849', e: 'Meter', j: false,
-    s: 'Offiziell 8.848,86 m – China und Nepal haben 2020 gemeinsam nachgemessen. Teamwork, Leute!' },
+    s: 'Die Vermessung von 2020 ergab 8.848,86 Meter.' },
   { f: 'Wie lang ist der Erdumfang am Äquator?', a: '40075', e: 'Kilometer', j: false,
-    s: 'Zu Fuß mit 5 km/h ohne Pause: rund 334 Tage. Neue Schuhe vorher einplanen.' },
+    s: 'Über die Pole gemessen sind es rund 40.008 Kilometer.' },
   { f: 'Wie viele Sterne sind auf der Europaflagge?', a: '12', e: 'Sterne', j: false,
-    s: 'Die Zahl steht nicht für Länder, sondern für Vollkommenheit. Genau wie die Schätzungen in diesem Haus. Nicht.' },
+    s: 'Die Zahl der Sterne hat nichts mit der Zahl der Mitgliedstaaten zu tun.' },
   { f: 'In welchem Jahr wurde das erste iPhone vorgestellt?', a: '2007', e: '', j: true,
-    s: 'Am 9. Januar 2007 – also fast genau heute vor 20 Jahren! 📱' },
+    s: 'Die Vorstellung war am 9. Januar 2007.' },
   { f: 'Wie viele Zähne hat ein erwachsener Hund?', a: '42', e: 'Zähne', j: false,
-    s: 'Zehn mehr als wir Menschen. Kein Wunder, dass beim Fressen nichts übrig bleibt. 🐶' },
-  { f: 'Wie viele Personen stehen bei einem Fußballspiel auf dem Platz – beide Teams plus Schiedsrichter (ohne Linienrichter)?', a: '23', e: 'Personen', j: false,
-    s: '22 Spieler und 1 Schiri. Plus gefühlt 80 Millionen Bundestrainer vor dem Fernseher.' },
+    s: 'Ein Mensch hat 32, Weisheitszähne mitgezählt.' },
+  { f: 'Wie viele Personen stehen bei einem Fußballspiel auf dem Platz (beide Teams und Schiedsrichter, ohne Linienrichter)?', a: '23', e: 'Personen', j: false,
+    s: 'Zwei Teams mit je 11 Spielern und ein Schiedsrichter.' },
   { f: 'Wie viele Länder sind Mitglied der Europäischen Union?', a: '27', e: 'Länder', j: false,
-    s: 'Seit dem Brexit sind es 27. Wer 28 gesagt hat: Willkommen zurück aus 2019!' },
+    s: 'Seit dem Austritt Großbritanniens im Jahr 2020.' },
   { f: 'Wie viele Zähne hat ein erwachsener Mensch mit Weisheitszähnen?', a: '32', e: 'Zähne', j: false,
-    s: 'Die vier Weisheitszähne fliegen meistens eh raus. Weisheit wird überbewertet.' },
+    s: '28 Zähne und vier Weisheitszähne.' },
   { f: 'Wie viel Blut hat ein erwachsener Mensch ungefähr im Körper?', a: '5', e: 'Liter', j: false,
-    s: 'Je nach Körpergröße etwa 4,5 bis 6 Liter – ein halber Putzeimer, der ständig im Kreis läuft.' },
+    s: 'Je nach Körpergröße sind es etwa 4,5 bis 6 Liter.' },
   { f: 'Wie oft schlägt das Herz eines Erwachsenen ungefähr an einem Tag?', a: '100000', e: 'Schläge (ca.)', j: false,
-    s: 'Rund 100.000 Mal – und bei dieser Auflösung gerade eben bestimmt ein paar Mal mehr. 💓' },
+    s: 'Das entspricht rund 70 Schlägen pro Minute.' },
   { f: 'Wie viele Tasten hat eine normale deutsche PC-Tastatur?', a: '105', e: 'Tasten', j: false,
-    s: 'Die meistgedrückte Taste im Haushalt ist trotzdem die auf der Fernbedienung.' },
+    s: 'Gilt für das Standardlayout mit Ziffernblock.' },
   { f: 'Wie viele Stunden hat das Jahr 2027?', a: '8760', e: 'Stunden', j: false,
-    s: '2027 ist kein Schaltjahr. Also 8.760 Stunden, um endlich besser im Schätzen zu werden.' },
+    s: '365 Tage × 24 Stunden.' },
 ];
 
 /* ===================================================================== */
@@ -1541,7 +1457,6 @@ const SS_OK = 'schaetzglas_admin_ok';
 const BASE = SYNC_URL.replace(/\/+$/, '');
 const $app = document.getElementById('app');
 const teamById = id => TEAMS.find(t => t.id === id);
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /* ---------- Kodierung der Zettel-Links ---------- */
@@ -1608,7 +1523,7 @@ async function setResult(key, team) {
         method: team ? 'PUT' : 'DELETE', body: team ? JSON.stringify(team) : undefined,
       });
       if (!res.ok) throw new Error();
-    } catch (e) { toast('Keine Verbindung – nur auf diesem Handy gespeichert'); }
+    } catch (e) { toast('Keine Verbindung. Nur auf diesem Gerät gespeichert.'); }
   }
 }
 async function resetResults() {
@@ -1630,281 +1545,119 @@ function toast(msg) {
   t.textContent = msg; t.classList.add('show');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
-function vibrate(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
-
-function confetti(amount = 160, colors) {
-  const cv = document.getElementById('confetti');
-  const ctx = cv.getContext('2d');
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.scale(dpr, dpr);
-  const pal = colors || ['#ffd166', '#ff9f43', '#ff8a5b', '#c77dff', '#4cc9f0', '#ffffff', '#7bf1a8'];
-  const parts = Array.from({ length: amount }, () => ({
-    x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .38,
-    vx: (Math.random() - .5) * 14, vy: -Math.random() * 15 - 5,
-    w: 6 + Math.random() * 7, h: 8 + Math.random() * 10, r: Math.random() * 6, vr: (Math.random() - .5) * .35,
-    c: pal[Math.floor(Math.random() * pal.length)], life: 0,
-  }));
-  const t0 = performance.now();
-  (function frame(now) {
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    let alive = 0;
-    parts.forEach(p => {
-      p.vy += .38; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
-      if (p.y < innerHeight + 40) alive++;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
-      ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2)) + 2);
-      ctx.restore();
-    });
-    if (alive && now - t0 < 6000) requestAnimationFrame(frame); else ctx.clearRect(0, 0, innerWidth, innerHeight);
-  })(t0);
-}
-
-function countUp(el, target, dec, jahr, dur = 3000) {
-  return new Promise(res => {
-    const t0 = performance.now();
-    const ease = t => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
-    (function f(now) {
-      const p = Math.min(1, (now - t0) / dur);
-      el.textContent = fmt(p >= 1 ? target : target * ease(p), dec, jahr);
-      if (p < 1) requestAnimationFrame(f); else res();
-    })(t0);
-  });
-}
-function countPts(el, from, to, dur = 1200) {
-  if (from === to) { el.textContent = to; return; }
-  const t0 = performance.now();
-  (function f(now) {
-    const p = Math.min(1, (now - t0) / dur);
-    el.textContent = Math.round(from + (to - from) * p);
-    if (p < 1) requestAnimationFrame(f);
-  })(t0);
-}
-
-function leaderLine(sc, done) {
-  const v = TEAMS.map(t => [t, sc[t.id]]).sort((a, b) => b[1] - a[1]);
-  if (v[0][1] === 0) return 'Noch hat niemand gepunktet. Alles ist möglich!';
-  const tops = v.filter(x => x[1] === v[0][1]);
-  const pick = arr => arr[done % arr.length];
-  if (tops.length === 3) return pick(['Alle gleichauf! Spannender wird’s nicht. 😬', 'Dreifacher Gleichstand – das Glas entscheidet!']);
-  if (tops.length === 2) return pick([
-    `${tops[0][0].name} und ${tops[1][0].name} liefern sich ein Kopf-an-Kopf-Rennen! 🏁`,
-    `Gleichstand an der Spitze zwischen ${tops[0][0].name} und ${tops[1][0].name}. Nervenkitzel pur.`,
-  ]);
-  const n = v[0][0].name, lead = v[0][1] - v[1][1];
-  if (lead >= 5) return pick([`${n} zieht davon. Die anderen sollten dringend Schätzen üben. 📏`, `${n} spielt in einer eigenen Liga. Respekt!`]);
-  if (lead >= 2) return pick([`${n} führt mit ${lead} Punkten Vorsprung. Noch ist nichts entschieden!`, `${n} hat die Nase vorn – aber das Glas ist noch voll.`]);
-  return pick([`${n} führt knapp. Ein Zettel kann alles ändern!`, `Nur 1 Punkt Vorsprung für ${n}. Hochspannung! ⚡`]);
-}
+const pointsText = n => `${n} ${n === 1 ? 'Punkt' : 'Punkten'}`;
 
 function scoreboardHTML(sc, highlight) {
-  const top = Math.max(...Object.values(sc));
-  const sorted = [...TEAMS].sort((a, b) => sc[b.id] - sc[a.id]);
-  return sorted.map(t => `
+  return [...TEAMS].sort((a, b) => sc[b.id] - sc[a.id]).map(t => `
     <div class="srow ${t.id === highlight ? 'hl' : ''}" style="--c:${t.color}">
-      ${t.id === highlight ? '<span class="plus">+1</span>' : ''}
-      <div class="av">${t.emoji}</div>
-      <div class="mid">
-        <div class="nm">${esc(t.name)}${top > 0 && sc[t.id] === top ? '<span class="crown">👑</span>' : ''}</div>
-        <div class="bar"><i data-id="${t.id}"></i></div>
-      </div>
-      <div class="pts" data-id="${t.id}">0</div>
+      <span class="sw"></span><span class="nm">${esc(t.name)}</span><span class="pts">${sc[t.id]}</span>
     </div>`).join('');
 }
-function animateBoard(root, prev, sc) {
-  const max = Math.max(1, ...Object.values(sc));
-  root.querySelectorAll('.bar i').forEach(i => { i.style.width = (prev[i.dataset.id] / max * 100) + '%'; });
-  root.querySelectorAll('.pts').forEach(p => { p.textContent = prev[p.dataset.id]; });
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    root.querySelectorAll('.bar i').forEach(i => { i.style.width = Math.max(sc[i.dataset.id] ? 4 : 0, sc[i.dataset.id] / max * 100) + '%'; });
-    root.querySelectorAll('.pts').forEach(p => countPts(p, prev[p.dataset.id], sc[p.dataset.id]));
-  }));
-}
-function dotsHTML(results) {
+function daysHTML(results) {
   let h = '';
   for (let i = 1; i <= TOTAL; i++) {
     const t = teamById(results['z' + i]);
-    h += t ? `<span class="on" style="--c:${t.color}" title="Zettel ${i}: ${esc(t.name)}"></span>` : '<span></span>';
+    h += t ? `<span class="on" style="--c:${t.color}" title="Zettel ${i}: ${esc(t.name)}">${i}</span>` : `<span>${i}</span>`;
   }
-  return `<div class="dots">${h}</div>`;
+  return `<div class="days">${h}</div>`;
+}
+const boardHTML = (results, highlight) =>
+  `<section class="card board">${scoreboardHTML(scoresOf(results), highlight)}${daysHTML(results)}</section>`;
+function finalLine(results) {
+  const sc = scoresOf(results), top = Math.max(...Object.values(sc));
+  const w = TEAMS.filter(t => sc[t.id] === top).map(t => t.name);
+  return w.length === 1 ? `Sieger: ${w[0]} mit ${pointsText(top)}` : `Gleichstand: ${w.join(', ')} mit je ${pointsText(top)}`;
 }
 
 /* ---------- Ansicht: Startseite ---------- */
 async function renderHome() {
   document.body.className = 'v-home';
   const results = await loadResults();
-  const sc = scoresOf(results), done = doneCount(results);
+  const done = doneCount(results);
   $app.innerHTML = `
-    <div class="hero appear">
-      <div class="jar">🫙</div>
-      <h1>Das Januar-Schätzglas</h1>
-      <p>Jeden Tag einen Zettel ziehen, alle schätzen – und dann den QR-Code scannen.</p>
-    </div>
-    <div class="steps appear" style="animation-delay:.1s">
-      <div><b>🫳</b>Zettel ziehen</div><div><b>🤔</b>Schätzen</div><div><b>📱</b>Scannen</div>
-    </div>
-    <section class="card board appear" style="animation-delay:.2s">
-      <div class="label">Punktestand</div>
-      <div id="board">${scoreboardHTML(sc, null)}</div>
-      ${dotsHTML(results)}
-      <div class="small-print" style="text-align:center">${done ? `${done} von ${TOTAL} Zetteln gezogen · ${esc(leaderLine(sc, done))}` : 'Noch kein Zettel gezogen.'}</div>
-    </section>`;
-  animateBoard($app, Object.fromEntries(TEAMS.map(t => [t.id, 0])), sc);
+    <div class="stack">
+      <div><h1>Januar-Schätzglas</h1>
+        <p class="muted">${done >= TOTAL ? esc(finalLine(results)) : `${done} von ${TOTAL} Zetteln gespielt`}</p></div>
+      ${boardHTML(results, null)}
+    </div>`;
 }
 
 /* ---------- Ansicht: Zettel ---------- */
-async function renderDay(d) {
+async function renderDay(d, revealed = false) {
   document.body.className = 'v-day';
   const key = 'z' + d.i;
   const ans = parseAnswer(d.a);
-  let results = await loadResults();
-  const done = doneCount(results);
+  const results = await loadResults();
 
   $app.innerHTML = `
-    <div class="top appear">
-      <span class="chip">🫙 Zettel Nr. ${esc(d.i)}</span>
-      <span class="chip ghost">${done}/${TOTAL} gezogen</span>
-    </div>
-    <section class="card q appear" style="animation-delay:.08s">
-      <div class="label">Schätzfrage</div>
+    <div class="stack">
+      <div class="meta"><span>Zettel ${esc(d.i)}</span><span>${doneCount(results)} von ${TOTAL} gespielt</span></div>
       <h1>${esc(d.f)}</h1>
-    </section>
-    <div id="pre">
-      <p class="hint appear" style="animation-delay:.2s">Jeder gibt jetzt seinen Tipp ab – laut sagen oder aufschreiben.<br>Kein Googeln! 🙅</p>
-      <button class="btn primary big pulse appear" style="animation-delay:.3s" id="reveal">🎁 Antwort aufblenden</button>
-    </div>
-    <div id="stage" class="stack"></div>`;
+      <div id="stage" class="stack"><button class="btn primary" id="reveal">Antwort anzeigen</button></div>
+    </div>`;
 
-  document.getElementById('reveal').addEventListener('click', async () => {
-    const pre = document.getElementById('pre');
-    pre.classList.add('fade-out');
-    await sleep(300);
-    pre.remove();
+  const reveal = () => {
+    const txt = ans ? fmt(ans.v, ans.dec, d.j) : (d.a || '?');
     const stage = document.getElementById('stage');
-    stage.style.marginTop = '16px';
     stage.innerHTML = `
-      <section class="card answer appear">
-        <div class="label">Die richtige Antwort</div>
-        <div class="num" id="num"><span class="drum">🥁</span></div>
-        <div class="unit" id="unit"></div>
-      </section>`;
-    const numEl = document.getElementById('num');
-    vibrate([30, 60, 30, 60, 30]);
-    await sleep(1100);
-
-    if (ans) {
-      const finalTxt = fmt(ans.v, ans.dec, d.j);
-      if (finalTxt.length > 10) numEl.classList.add('long'); else if (finalTxt.length > 6) numEl.classList.add('mid');
-      await countUp(numEl, ans.v, ans.dec, d.j);
-    } else {
-      numEl.textContent = d.a || '?';
-      numEl.classList.add('long');
-    }
-    numEl.classList.add('pop');
-    document.getElementById('unit').textContent = d.e || '';
-    vibrate(120);
-    confetti(150);
-    await sleep(700);
-
-    if (d.s) {
-      const sp = document.createElement('section');
-      sp.className = 'card spruch appear';
-      sp.innerHTML = `<div class="label">💬 Spruch des Tages</div>${esc(d.s)}`;
-      stage.appendChild(sp);
-      await sleep(500);
-    }
-    const ch = document.createElement('section');
-    ch.className = 'choose appear';
-    stage.appendChild(ch);
-    renderChoose(ch, d, key, results);
-    setTimeout(() => ch.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
-  });
+      <section class="card">
+        <div class="num ${txt.length > 9 ? 'long' : ''}">${esc(txt)}</div>
+        ${d.e ? `<div class="unit">${esc(d.e)}</div>` : ''}
+        ${d.s ? `<p class="fact">${esc(d.s)}</p>` : ''}
+      </section>
+      <section id="choose"></section>`;
+    renderChoose(document.getElementById('choose'), d, key, results);
+  };
+  document.getElementById('reveal').addEventListener('click', reveal);
+  if (revealed) reveal();
 }
 
 function renderChoose(ch, d, key, results, forceButtons = false) {
   const already = teamById(results[key]);
   if (already && !forceButtons) {
     ch.innerHTML = `
-      <div class="note">Den Punkt für diesen Zettel hat schon <b>${already.emoji} ${esc(already.name)}</b> bekommen.</div>
-      <div style="height:12px"></div>
-      <a class="btn primary" href="#">🏆 Punktestand ansehen</a>
-      <button class="linkbtn" id="chg">Falsch eingetragen? Ändern</button>`;
+      <p>Punkt vergeben an <strong>${esc(already.name)}</strong></p>
+      <button class="linkbtn" id="chg">Ändern</button>
+      <a class="btn" href="#">Punktestand</a>`;
     ch.querySelector('#chg').onclick = () => renderChoose(ch, d, key, results, true);
     return;
   }
   ch.innerHTML = `
     <h2>Wer war am nächsten dran?</h2>
     <div class="teams">
-      ${TEAMS.map(t => `<button class="team" data-id="${t.id}" style="--c:${t.color}">
-        <span class="av">${t.emoji}</span>${esc(t.name)}<span class="arr">›</span></button>`).join('')}
+      ${TEAMS.map(t => `<button class="team" data-id="${t.id}" style="--c:${t.color}"><span class="sw"></span>${esc(t.name)}</button>`).join('')}
     </div>`;
   ch.querySelectorAll('.team').forEach(b => b.addEventListener('click', async () => {
     ch.querySelectorAll('.team').forEach(x => { x.disabled = true; });
-    const prev = scoresOf(results);
     await setResult(key, b.dataset.id);
     const fresh = await loadResults();
     if (!fresh[key]) fresh[key] = b.dataset.id; // falls Sync verzögert
-    renderResult(d, key, b.dataset.id, prev, fresh);
+    renderResult(d, key, b.dataset.id, fresh);
   }));
 }
 
 /* ---------- Ansicht: Ergebnis ---------- */
-function renderResult(d, key, teamId, prev, results) {
+function renderResult(d, key, teamId, results) {
   window.scrollTo({ top: 0 });
-  const team = teamById(teamId);
-  const sc = scoresOf(results);
   const done = doneCount(results);
-  const finished = done >= TOTAL;
-  let headline = `Punkt für ${esc(team.name)}!`;
-  let sub = esc(leaderLine(sc, done));
-  let burst = team.emoji;
-  let cls = '';
-
-  if (finished) {
-    const top = Math.max(...Object.values(sc));
-    const winners = TEAMS.filter(t => sc[t.id] === top);
-    cls = 'final';
-    burst = '🏆';
-    headline = winners.length === 1 ? `${esc(winners[0].name)} ${winners[0].emoji} ist Januar-Champion!` : 'Gleichstand im Finale!';
-    sub = winners.length === 1
-      ? `Mit ${top} von ${TOTAL} Punkten. Das Glas ist leer – Ruhm und Ehre gehören euch! 🎉`
-      : `${winners.map(w => esc(w.name)).join(' und ')} teilen sich mit je ${top} Punkten den Sieg. Stechen beim nächsten Familienessen?`;
-  }
-
   $app.innerHTML = `
-    <div class="result">
-      <div class="burst">${burst}</div>
-      <h1 class="appear">${headline}</h1>
-      <p class="sub appear" style="animation-delay:.15s">${sub}</p>
-      <section class="card board ${cls} appear" style="animation-delay:.25s">
-        <div class="label">Punktestand</div>
-        <div id="board">${scoreboardHTML(sc, teamId)}</div>
-        ${dotsHTML(results)}
-        <div class="small-print">${finished ? 'Alle 31 Zettel gezogen!' : `Noch ${TOTAL - done} Zettel im Glas · bis morgen! 👋`}</div>
-      </section>
-      <div style="height:18px"></div>
-      <a class="btn primary appear" style="animation-delay:.4s" href="#">Zur Übersicht</a>
-      <button class="linkbtn" id="undo">Falsch getippt? Ändern</button>
+    <div class="stack">
+      <div class="meta"><span>Zettel ${esc(d.i)}</span><span>${done} von ${TOTAL} gespielt</span></div>
+      <div><h1>Punkt für ${esc(teamById(teamId).name)}</h1>
+        ${done >= TOTAL ? `<p class="muted">${esc(finalLine(results))}</p>` : ''}</div>
+      ${boardHTML(results, teamId)}
+      <button class="linkbtn" id="undo">Punkt ändern</button>
     </div>`;
-  animateBoard($app, prev, sc);
-  confetti(finished ? 320 : 200, [team.color, '#ffd166', '#ffffff', '#ff9f43']);
-  if (finished) setTimeout(() => confetti(260), 1400);
-  vibrate([60, 40, 120]);
   document.getElementById('undo').onclick = async () => {
     await setResult(key, null);
-    const r = await loadResults();
-    delete r[key];
-    renderDay(d).then(() => {
-      document.getElementById('reveal').click();
-    });
+    renderDay(d, true);
   };
 }
 
 /* ---------- Ansicht: Fehler ---------- */
 function renderError() {
   document.body.className = 'v-home';
-  $app.innerHTML = `<div class="hero"><div class="jar">🤔</div><h1>Komischer Zettel …</h1>
-    <p>Dieser QR-Code konnte nicht gelesen werden. Zieh einfach einen neuen!</p></div>
-    <a class="btn primary" href="#">Zur Übersicht</a>`;
+  $app.innerHTML = `<div class="stack"><h1>QR-Code nicht lesbar</h1><a class="btn" href="#">Punktestand</a></div>`;
 }
 
 /* ---------- Admin ---------- */
@@ -1913,15 +1666,16 @@ function gate(fn) {
   if (isAdmin()) return fn();
   document.body.className = 'v-admin';
   $app.innerHTML = `
-    <div class="hero"><div class="jar">🔐</div><h1>Admin</h1><p>Nur für den Zettel-Meister.</p></div>
+    <div class="stack"><h1>Admin</h1>
     <section class="card stack">
-      <input class="pin" id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN">
-      <button class="btn primary" id="go">Weiter</button>
-    </section>`;
+      <label class="field">PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off"></label>
+      <div class="warn" id="pinerr" role="alert"></div>
+      <button class="btn primary" id="go">Anmelden</button>
+    </section></div>`;
   const pin = document.getElementById('pin');
   const go = () => {
     if (pin.value === ADMIN_PIN) { try { sessionStorage.setItem(SS_OK, '1'); } catch (e) {} fn(); }
-    else { pin.classList.remove('shake'); void pin.offsetWidth; pin.classList.add('shake'); pin.value = ''; }
+    else { document.getElementById('pinerr').textContent = 'PIN ist falsch.'; pin.value = ''; pin.focus(); }
   };
   document.getElementById('go').onclick = go;
   pin.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
@@ -1940,31 +1694,31 @@ const itemOk = it => it.f.trim() && parseAnswer(it.a);
 
 function itemHTML(it, idx) {
   return `
-  <details class="item card" data-i="${idx}">
-    <summary><span class="n">${idx + 1}</span><span class="sum">${esc(it.f || '(noch keine Frage)')}</span><span class="st">${itemOk(it) ? '✅' : '⚠️'}</span></summary>
+  <details class="item" data-i="${idx}">
+    <summary><span class="n">${idx + 1}</span><span class="sum">${esc(it.f || 'Keine Frage')}</span><span class="st">${itemOk(it) ? '' : 'Unvollständig'}</span></summary>
     <div class="body">
-      <label class="field">SCHÄTZFRAGE<textarea data-k="f" rows="3">${esc(it.f)}</textarea></label>
+      <label class="field">Frage<textarea data-k="f" rows="3">${esc(it.f)}</textarea></label>
       <div class="row2">
-        <label class="field">ANTWORT (ZAHL)<input data-k="a" inputmode="decimal" value="${esc(it.a)}" placeholder="z. B. 1665 oder 4,5"></label>
-        <label class="field">EINHEIT<input data-k="e" value="${esc(it.e)}" placeholder="z. B. Meter"></label>
+        <label class="field">Antwort (Zahl)<input data-k="a" inputmode="decimal" value="${esc(it.a)}" placeholder="z. B. 1665 oder 4,5"></label>
+        <label class="field">Einheit<input data-k="e" value="${esc(it.e)}" placeholder="z. B. Meter"></label>
       </div>
       <label class="chk"><input type="checkbox" data-k="j" ${it.j ? 'checked' : ''}> Jahreszahl (ohne Tausenderpunkt)</label>
-      <label class="field">TAGESSPRUCH / WITZ<textarea data-k="s" rows="3">${esc(it.s)}</textarea></label>
+      <label class="field">Hintergrund (optional)<textarea data-k="s" rows="3">${esc(it.s)}</textarea></label>
       <div class="warn" data-warn></div>
       <div class="row2">
-        <button class="btn small" data-act="open">🔗 Testen</button>
-        <button class="btn small" data-act="copy">📋 Link kopieren</button>
+        <button class="btn small" data-act="open">Öffnen</button>
+        <button class="btn small" data-act="copy">Link kopieren</button>
       </div>
     </div>
   </details>`;
 }
 function updateItemMeta(el, it, base) {
-  el.querySelector('.sum').textContent = it.f || '(noch keine Frage)';
-  el.querySelector('.st').textContent = itemOk(it) ? '✅' : '⚠️';
+  el.querySelector('.sum').textContent = it.f || 'Keine Frage';
+  el.querySelector('.st').textContent = itemOk(it) ? '' : 'Unvollständig';
   const w = [];
   if (!parseAnswer(it.a)) w.push('Antwort fehlt oder ist keine Zahl.');
-  const len = buildUrl(base || 'https://x.netlify.app/', +el.dataset.i, it).length;
-  if (len > 700) w.push(`Link ist sehr lang (${len} Zeichen) – QR-Code wird dicht. Spruch etwas kürzen.`);
+  const len = buildUrl(base || 'https://name.github.io/schaetzglas/', +el.dataset.i, it).length;
+  if (len > 700) w.push(`Der Link ist mit ${len} Zeichen sehr lang. Für einen gut lesbaren QR-Code den Hintergrundtext kürzen.`);
   el.querySelector('[data-warn]').textContent = w.join(' ');
 }
 
@@ -1972,46 +1726,40 @@ async function renderAdmin() {
   document.body.className = 'v-admin';
   const data = loadAdmin();
   const results = await loadResults();
-  const sc = scoresOf(results);
   $app.innerHTML = `
     <div class="admin stack">
-      <div><h1>🫙 Schätzglas-Admin</h1><p class="muted" style="margin:0">Alles wird automatisch in diesem Browser gespeichert.</p></div>
+      <div><h1>Admin</h1><p class="muted">Änderungen werden nur in diesem Browser gespeichert.</p></div>
 
       <section class="card stack">
-        <label class="field">ADRESSE DEINER WEBSITE (für die QR-Codes)
-          <input id="base" value="${esc(data.baseUrl)}" placeholder="https://dein-schaetzglas.netlify.app/">
+        <label class="field">Adresse der Website für die QR-Codes
+          <input id="base" value="${esc(data.baseUrl)}" placeholder="https://name.github.io/schaetzglas/">
         </label>
         <div class="info" id="baseinfo"></div>
-        <div class="info">Gemeinsamer Punktestand: ${BASE ? `✅ aktiv (<code>${esc(BASE)}</code>)` : '📱 nur lokal pro Handy – für mehrere Handys <code>SYNC_URL</code> oben in der Datei eintragen.'}</div>
+        <div class="info">Gemeinsamer Punktestand: ${BASE ? `aktiv (<code>${esc(BASE)}</code>)` : 'nicht aktiv (<code>SYNC_URL</code> ist leer)'}</div>
       </section>
 
       <div class="toolbar">
-        <a class="btn primary" href="#druck" style="grid-column:1/-1">🖨️ Zettel mit QR-Codes drucken</a>
-        <button class="btn small" id="exp">💾 Backup speichern</button>
-        <button class="btn small" id="imp">📂 Backup laden</button>
-        <button class="btn small" id="def">↺ Beispielfragen</button>
-        <button class="btn small" id="home">👀 Startseite</button>
+        <a class="btn primary" href="#druck" style="grid-column:1/-1">Zettel drucken</a>
+        <button class="btn small" id="exp">Backup speichern</button>
+        <button class="btn small" id="imp">Backup laden</button>
+        <button class="btn small" id="def">Beispielfragen laden</button>
+        <button class="btn small" id="home">Punktestand ansehen</button>
       </div>
       <input type="file" id="file" accept="application/json,.json" hidden>
 
-      <div class="label" style="margin:22px 0 0">Die 31 Zettel</div>
-      <div class="stack" id="items">${data.items.map(itemHTML).join('')}</div>
+      <h2>Zettel</h2>
+      <div class="items" id="items">${data.items.map(itemHTML).join('')}</div>
 
-      <section class="card stack">
-        <div class="label">Punktestand</div>
-        <div id="board">${scoreboardHTML(sc, null)}</div>
-        ${dotsHTML(results)}
-        <button class="btn danger" id="reset">🗑️ Punktestand zurücksetzen</button>
-        <div class="info">Tipp: Nach dem Testen der Links hier zurücksetzen, bevor das Glas verschenkt wird.</div>
-      </section>
+      <h2>Punktestand</h2>
+      ${boardHTML(results, null)}
+      <button class="btn danger" id="reset">Punktestand zurücksetzen</button>
     </div>`;
-  animateBoard($app, sc, sc);
 
   const baseIn = document.getElementById('base');
   const baseInfo = () => {
     document.getElementById('baseinfo').innerHTML = data.baseUrl
       ? `Beispiel-Link: <code>${esc(data.baseUrl.split('#')[0])}#z=…</code>`
-      : '⚠️ Bitte die Adresse eintragen, unter der die Seite online ist (z. B. von Netlify).';
+      : 'Adresse fehlt.';
   };
   baseInfo();
   baseIn.addEventListener('input', () => { data.baseUrl = baseIn.value.trim(); saveAdmin(data); baseInfo(); });
@@ -2060,7 +1808,7 @@ async function renderAdmin() {
   };
   document.getElementById('home').onclick = () => { location.hash = ''; };
   document.getElementById('reset').onclick = async () => {
-    if (!confirm('Wirklich alle Punkte löschen?')) return;
+    if (!confirm('Alle Punkte auf allen Geräten löschen?')) return;
     await resetResults(); toast('Punktestand zurückgesetzt'); renderAdmin();
   };
 }
@@ -2073,7 +1821,7 @@ function qrSvg(text) {
   const n = q.getModuleCount();
   let path = '';
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) path += `M${c},${r}h1v1h-1z`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${n + 2} ${n + 2}" shape-rendering="crispEdges"><rect x="-1" y="-1" width="${n + 2}" height="${n + 2}" fill="#fff"/><path d="${path}" fill="#0b1433"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${n + 2} ${n + 2}" shape-rendering="crispEdges"><rect x="-1" y="-1" width="${n + 2}" height="${n + 2}" fill="#fff"/><path d="${path}" fill="#000"/></svg>`;
 }
 async function renderPrint() {
   document.body.className = 'v-print';
@@ -2082,20 +1830,19 @@ async function renderPrint() {
   const bad = data.items.map((it, i) => (itemOk(it) ? null : i + 1)).filter(Boolean);
   const cards = data.items.map((it, i) => `
     <div class="zettel ${itemOk(it) ? '' : 'bad'}">
-      <div class="nr">Schätzfrage · Nr. ${i + 1}</div>
-      <div class="fq">${esc(it.f || '— Frage fehlt —')}</div>
+      <div class="nr">Zettel ${i + 1}</div>
+      <div class="fq">${esc(it.f || 'Frage fehlt')}</div>
       <div class="qr">${qrSvg(buildUrl(base, i, it))}</div>
-      <div class="ft">Erst schätzen – dann scannen! 📱</div>
     </div>`);
   let sheets = '';
   for (let p = 0; p < cards.length; p += 12) sheets += `<div class="sheet">${cards.slice(p, p + 12).join('')}</div>`;
   $app.innerHTML = `
     <div class="print-bar">
-      <a class="btn ghost" href="#admin" style="color:#fff;border-color:#4a5799">← Zurück</a>
-      <button class="btn primary" id="print">🖨️ Drucken</button>
-      <p>${!base ? '⚠️ Keine Website-Adresse eingetragen – die QR-Codes funktionieren so nicht!' :
-        bad.length ? `⚠️ Unvollständig: Zettel ${bad.join(', ')}` : `✅ 31 Zettel bereit · A4, 3 Seiten · Links zeigen auf ${esc(base)}`}
-        <br>Im Druckdialog „Ränder: Keine“ bzw. „Tatsächliche Größe“ wählen und Kopf-/Fußzeilen ausschalten.</p>
+      <a class="btn" href="#admin">Zurück</a>
+      <button class="btn primary" id="print">Drucken</button>
+      <p>${!base ? 'Adresse der Website fehlt. Die QR-Codes funktionieren nicht.' :
+        bad.length ? `Unvollständig: Zettel ${bad.join(', ')}` : `31 Zettel auf 3 Seiten A4. Ziel der QR-Codes: ${esc(base)}`}
+        <br>Druckdialog: tatsächliche Größe, keine Ränder, keine Kopf- und Fußzeilen.</p>
     </div>
     ${sheets}`;
   document.getElementById('print').onclick = () => window.print();
